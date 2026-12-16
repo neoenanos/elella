@@ -16,8 +16,8 @@ elella.md \
 
 TOC = --toc --toc-depth 5
 METADATA_ARGS = --metadata-file $(METADATA)
-IMAGES = $(shell find images -type f)
-TEMPLATES = $(shell find templates/ -type f)
+IMAGES := $(shell find images -type f)
+TEMPLATES := $(shell find templates/ -type f)
 COVER_IMAGE = images/cover.jpg
 MATH_FORMULAS = --webtex
 
@@ -40,7 +40,7 @@ DEBUG_ARGS = --verbose
 # FILTER_ARGS = --filter pandoc-crossref
 
 # Per-format include fragments (use format-appropriate raw snippets)
-COMPILE_DATE = $(shell date +"%Y-%m-%d")
+COMPILE_DATE := $(shell date +"%Y-%m-%d")
 INCLUDE_BEFORE_PDF = --include-before-body=templates/colophon.tex
 
 # Combined arguments
@@ -69,7 +69,7 @@ PDF_DEPENDENCIES = $(BASE_DEPENDENCIES)
 
 # Detected Operating System
 
-OS = $(shell sh -c 'uname -s 2>/dev/null || echo Unknown')
+OS := $(shell sh -c 'uname -s 2>/dev/null || echo Unknown')
 
 # OS specific commands
 
