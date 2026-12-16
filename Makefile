@@ -42,16 +42,13 @@ DEBUG_ARGS = --verbose
 
 # Per-format include fragments (use format-appropriate raw snippets)
 COMPILE_DATE = $(shell date +"%Y-%m-%d")
-# don't include per-file colophon; embed in templates instead
-INCLUDE_AFTER_HTML =
-INCLUDE_BEFORE_EPUB =
 INCLUDE_BEFORE_PDF = --include-before-body=templates/colophon.tex
 
 # Combined arguments
 
 ARGS = $(TOC) $(MATH_FORMULAS) $(METADATA_ARGS) $(FILTER_ARGS) # $(DEBUG_ARGS)
 	
-PANDOC_COMMAND = pandoc --lua-filter=filters/indents.lua --lua-filter=filters/verse-sections.lua
+PANDOC_COMMAND = pandoc --lua-filter=filters/indents.lua --lua-filter=filters/verse-sections.lua --data-dir=.
 
 # Per-format options
 
