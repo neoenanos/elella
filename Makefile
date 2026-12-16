@@ -2,7 +2,6 @@
 # Configuration
 ####################################################################################################
 
--include .env
 export
 
 # Build configuration
@@ -84,18 +83,12 @@ MKDIR_CMD = mkdir -p
 RMDIR_CMD = rm -r
 ECHO_BUILDING = @echo "building $@...\n\n"
 ECHO_BUILT = @echo "$@ was built\n\n"
-ECHO_COPYING = @echo "copying $(CHAPTERS_DIR) to chapters/ \n\n"
-CP_CHAPTERS = $(ECHO_COPYING) && cp -r $(CHAPTERS_DIR)/* chapters/
-RENAME_CHAPTERS = \
-	find chapters -type f -name '* *' -exec bash -c 'for f; do d=$$(dirname "$$f"); b=$$(basename "$$f"); mv -n "$$f" "$$d/$${b// /_}"; done' _ {} + && \
-	find chapters -depth -type d -name '* *' -exec bash -c 'for f; do d=$$(dirname "$$f"); b=$$(basename "$$f"); mv -n "$$f" "$$d/$${b// /_}"; done' _ {} +
-
 
 ####################################################################################################
 # Basic actions
 ####################################################################################################
 
-.PHONY: all book clean copy epub html pdf docx
+.PHONY: all book clean epub html pdf docx
 
 all:	book
 
@@ -103,9 +96,6 @@ book:	epub html pdf docx booklet-crops cover
 
 clean:
 	$(RMDIR_CMD) $(BUILD)
-
-copy:
-	$(CP_CHAPTERS) && $(RENAME_CHAPTERS)
 
 ####################################################################################################
 # File builders
